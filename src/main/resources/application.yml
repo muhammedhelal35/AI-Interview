@@ -1,0 +1,63 @@
+spring:
+  application:
+    name: ai-interview
+
+  profiles:
+    active: dev  
+
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
+    min-response-size: 1024
+
+logging:
+  level:
+    '[com.ai_interview]': DEBUG
+    '[org.hibernate.SQL]': DEBUG
+    '[org.hibernate.type.descriptor.sql.BasicBinder]': TRACE
+  file:
+    name: logs/ai-interview.log
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration: ${JWT_EXPIRATION:86400000}
+
+  huggingface:
+    api-key: ${HUGGINGFACE_API_KEY}
+    base-url: https://api-inference.huggingface.co/models/lmqg/flan-t5-small-squad-qg
+
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:3001
+
+  security:
+    rate-limit:
+      enabled: true
+      requests-per-minute: 60
+      burst-capacity: 100
+    headers:
+      hsts-max-age: 31536000
+      content-security-policy: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self'"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha

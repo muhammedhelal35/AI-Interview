@@ -1,0 +1,85 @@
+# Ignore build output and generated files
+/target/
+**/target/
+
+# Keep the Maven wrapper jar in repo; ignore everything else under .mvn
+!.mvn/wrapper/maven-wrapper.jar
+
+# Logs
+/logs/
+*.log
+*.log.*
+
+# STS / Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code
+.vscode/
+
+# Database files (local dev)
+*.db
+*.mv.db
+*.trace.db
+*.sqlite
+*.sqlite3
+
+# Environment / secrets
+.env
+.env.*
+dotenv
+.envrc
+*.jks
+*.keystore
+
+# OS files
+.DS_Store
+Thumbs.db
+Icon?
+
+# Temporary files
+*.tmp
+*.temp
+*~
+*.swp
+
+# PID / crash logs
+*.pid
+hs_err_pid*
+
+# Generated sources (IDE/build)
+**/generated-sources/
+**/generated-test-sources/
+
+# Coverage and reports
+coverage/
+coverage-reports/
+*.lcov
+
+# Node (if any frontend)
+node_modules/
+
+# Archives
+*.zip
+*.tar.gz
+*.rar
+
+

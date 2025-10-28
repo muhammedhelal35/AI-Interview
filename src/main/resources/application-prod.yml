@@ -1,0 +1,14 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+logging:
+  level:
+    com.ai_interview: INFO
+    org.springframework.security: WARN
+
+app:
+  email:
+    enabled: true
